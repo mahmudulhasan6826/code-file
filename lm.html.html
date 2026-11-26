@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Pro — Advanced Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 0. LOVE Animation Splash Screen ("Hello Everyone") -->
+    <div id="love-splash">
+        <div class="love-stage">
+            <div class="floating-hearts" aria-hidden="true">
+                <span class="big-Heart">💖</span>
+                <span class="mini-heart">❤️</span>
+                <span class="mini-heart">💕</span>
+                <span class="mini-heart">💗</span>
+                <span class="mini-heart">❤️</span>
+            </div>
+            <div class="love-heart-wrap">
+                <div class="love-orbit-ring">
+                    <span class="love-orbit-dot">✨</span>
+                </div>
+                <div class="love-heart-pulse"></div>
+                <div class="love-heart">❤️</div>
+            </div>
+            <div class="love-text-side">
+                <div class="love-greeting-title">Hello Everyone</div>
+                <div class="love-greeting-sub">Sending warm wishes before we welcome you...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. WELCOME Animation Splash Screen -->
+    <div id="welcome-splash">
+        <div class="welcome-badge">🎓</div>
+        <div class="welcome-title">WELCOME</div>
+        <div class="welcome-sub">Education Pro — Smart Student Management System</div>
+        <button type="button" class="welcome-enter-btn" onclick="openLoginFromWelcome()">Go to Login Page →</button>
+    </div>
+
+    <!-- 2. Sliding Auth Page -->
+    <div id="auth-page">
+        <button type="button" class="auth-top-left-back" onclick="goToWelcomeAnimation()" title="Back to Welcome Page">←</button>
+
+        <div id="slidingAuthCard" class="sliding-auth-container login-active">
+            <div class="auth-forms-layer">
+                <!-- Left Panel: Registration -->
+                <div class="auth-panel" id="registerPanel">
+                    <h2>Registration</h2>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="video-input-group">
+                            <input type="text" id="regUsername" required placeholder="Your Name / Username">
+                            <span class="video-input-icon">👤</span>
+                        </div>
+                        <div class="video-input-group">
+                            <input type="email" id="regEmail" required placeholder="Email">
+                            <span class="video-input-icon">✉️</span>
+                        </div>
+                        <div class="video-input-group">
+                            <input type="password" id="regPassword" required placeholder="Create Password">
+                            <span class="video-input-icon">🔒</span>
+                        </div>
+                        <div class="video-input-group">
+                            <input type="password" id="regConfirmPassword" required placeholder="Confirm Password">
+                            <span class="video-input-icon">🔐</span>
+                        </div>
+                        <button type="submit" class="video-submit-btn">Register</button>
+                    </form>
+
+                    <div class="mobile-mode-toggle">
+                        <button type="button" class="forgot-btn-link" onclick="setAuthPanel('login')">Already have an account? <strong>Login</strong></button>
+                    </div>
+
+                    <div class="social-caption">or register with social platforms</div>
+                    <div class="social-row">
+                        <button type="button" class="social-square-btn" onclick="openAppleLoginModal('register')" title="Continue with Apple" style="color:#f8fafc;">
+                            <svg width="16" height="19" viewBox="0 0 170 170" fill="currentColor" aria-label="Apple Logo">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.8-11.77-14.32-5.05-7.9-9.22-17.07-12.51-27.51-3.29-10.44-4.94-20.54-4.94-30.31 0-11.28 2.8-20.43 8.41-27.45 5.6-7.02 12.66-10.61 21.18-10.77 4.14 0 9.01 1.24 14.61 3.71 5.6 2.47 9.21 3.72 10.82 3.75 1.23 0 5.19-1.46 11.88-4.38 6.69-2.92 12.33-4.18 16.92-3.78 12.56 1.01 22 6 28.28 14.97-11.23 6.81-16.76 16.34-16.59 28.59.17 9.65 3.74 17.68 10.71 24.09 5.52 5.07 12.01 8.21 19.47 9.42-1.56 4.74-3.29 9.24-5.19 13.5zM119.22 32.16c0 7.64-2.79 14.77-8.37 21.39-6.74 7.87-14.91 12.42-23.78 11.71-.11-.92-.17-1.9-.17-2.94 0-7.33 3.19-15.17 8.92-21.66 2.82-3.22 6.41-5.89 10.76-8.01 4.35-2.12 8.46-3.29 12.33-3.51.19 1.38.29 2.39.29 3.03z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="social-square-btn" onclick="prepareSocialAuth('Google', 'register')" title="Google">
+                            <svg width="17" height="17" viewBox="0 0 48 48">
+                                <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                                <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                                <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                                <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="social-square-btn" onclick="prepareSocialAuth('LinkedIn', 'register')" title="LinkedIn" style="color:#38bdf8;">in</button>
+                    </div>
+                    <div id="regMsg" class="auth-feedback"></div>
+                </div>
+
+                <!-- Right Panel: Login -->
+                <div class="auth-panel" id="loginPanel">
+                    <h2>Login</h2>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="video-input-group">
+                            <input type="text" id="loginIdentifier" required placeholder="Your Name, Username or Email">
+                            <span class="video-input-icon">👤</span>
+                        </div>
+                        <div class="video-input-group">
+                            <input type="password" id="loginPassword" required placeholder="Password">
+                            <span class="video-input-icon">🔒</span>
+                        </div>
+                        <div class="forgot-row">
+                            <button type="button" class="forgot-btn-link" onclick="openForgotModal()">Forgot Password?</button>
+                        </div>
+                        <button type="submit" class="video-submit-btn">Login</button>
+                    </form>
+
+                    <div class="mobile-mode-toggle">
+                        <button type="button" class="forgot-btn-link" onclick="setAuthPanel('register')">Don't have an account? <strong>Register</strong></button>
+                    </div>
+
+                    <div class="social-caption">or login with social platforms</div>
+                    <div class="social-row">
+                        <button type="button" class="social-square-btn" onclick="openAppleLoginModal('login')" title="Continue with Apple" style="color:#f8fafc;">
+                            <svg width="16" height="19" viewBox="0 0 170 170" fill="currentColor" aria-label="Apple Logo">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.8-11.77-14.32-5.05-7.9-9.22-17.07-12.51-27.51-3.29-10.44-4.94-20.54-4.94-30.31 0-11.28 2.8-20.43 8.41-27.45 5.6-7.02 12.66-10.61 21.18-10.77 4.14 0 9.01 1.24 14.61 3.71 5.6 2.47 9.21 3.72 10.82 3.75 1.23 0 5.19-1.46 11.88-4.38 6.69-2.92 12.33-4.18 16.92-3.78 12.56 1.01 22 6 28.28 14.97-11.23 6.81-16.76 16.34-16.59 28.59.17 9.65 3.74 17.68 10.71 24.09 5.52 5.07 12.01 8.21 19.47 9.42-1.56 4.74-3.29 9.24-5.19 13.5zM119.22 32.16c0 7.64-2.79 14.77-8.37 21.39-6.74 7.87-14.91 12.42-23.78 11.71-.11-.92-.17-1.9-.17-2.94 0-7.33 3.19-15.17 8.92-21.66 2.82-3.22 6.41-5.89 10.76-8.01 4.35-2.12 8.46-3.29 12.33-3.51.19 1.38.29 2.39.29 3.03z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="social-square-btn" onclick="prepareSocialAuth('Google', 'login')" title="Google">
+                            <svg width="17" height="17" viewBox="0 0 48 48">
+                                <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                                <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                                <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                                <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="social-square-btn" onclick="prepareSocialAuth('LinkedIn', 'login')" title="LinkedIn" style="color:#38bdf8;">in</button>
+                    </div>
+                    <div id="loginMsg" class="auth-feedback"></div>
+                </div>
+            </div>
+
+            <!-- Blue Curved Sliding Overlay Panel -->
+            <div class="sliding-overlay-box" id="slidingOverlay">
+                <h1 id="overlayTitle">Hello, Welcome!</h1>
+                <p id="overlaySub">Don't have an account?</p>
+                <button type="button" class="overlay-switch-btn" id="overlayBtn" onclick="toggleSlidingAuth()">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Continue with Apple Modal -->
+    <div id="appleAuthModal" class="modal">
+        <div class="modal-content" style="width: 420px;">
+            <button type="button" class="close-btn" onclick="closeAppleLoginModal()">&times;</button>
+            <h2>
+                <span class="c-icon" style="background: rgba(255,255,255,0.12); color: #f61010;">
+                    <svg width="14" height="17" viewBox="0 0 170 170" fill="currentColor" aria-label="Apple Logo">
+                        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.8-11.77-14.32-5.05-7.9-9.22-17.07-12.51-27.51-3.29-10.44-4.94-20.54-4.94-30.31 0-11.28 2.8-20.43 8.41-27.45 5.6-7.02 12.66-10.61 21.18-10.77 4.14 0 9.01 1.24 14.61 3.71 5.6 2.47 9.21 3.72 10.82 3.75 1.23 0 5.19-1.46 11.88-4.38 6.69-2.92 12.33-4.18 16.92-3.78 12.56 1.01 22 6 28.28 14.97-11.23 6.81-16.76 16.34-16.59 28.59.17 9.65 3.74 17.68 10.71 24.09 5.52 5.07 12.01 8.21 19.47 9.42-1.56 4.74-3.29 9.24-5.19 13.5zM119.22 32.16c0 7.64-2.79 14.77-8.37 21.39-6.74 7.87-14.91 12.42-23.78 11.71-.11-.92-.17-1.9-.17-2.94 0-7.33 3.19-15.17 8.92-21.66 2.82-3.22 6.41-5.89 10.76-8.01 4.35-2.12 8.46-3.29 12.33-3.51.19 1.38.29 2.39.29 3.03z"/>
+                    </svg>
+                </span>
+                Continue with Apple
+            </h2>
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 14px;">
+                Enter any Name, Apple ID / Email, and Password to sign in with Apple.
+            </p>
+            <form id="appleAuthForm" onsubmit="handleAppleSignIn(event)">
+                <div class="form-group">
+                    <label>Your Name / Username</label>
+                    <input type="text" id="appleName" required placeholder="Enter any name">
+                </div>
+                <div class="form-group">
+                    <label>Apple ID / Email</label>
+                    <input type="email" id="appleEmail" required placeholder="name@icloud.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="applePassword" required placeholder="Enter any password">
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%; justify-content: center; margin-top: 6px; background: linear-gradient(135deg, #4f46e5, #06b6d4);">
+                    Continue with Apple
+                </button>
+            </form>
+            <div id="appleMsg" class="auth-feedback"></div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotModal" class="modal">
+        <div class="modal-content" style="width: 420px;">
+            <button type="button" class="close-btn" onclick="closeForgotModal()">&times;</button>
+            <h2><span class="c-icon ic-day">🔑</span> Reset Forgotten Password</h2>
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 14px;">
+                Enter your Name/Username or Email and set a new password.
+            </p>
+            <form id="forgotForm" onsubmit="handleResetPassword(event)">
+                <div class="form-group">
+                    <label>Name, Username or Email</label>
+                    <input type="text" id="resetIdentifier" required placeholder="Enter name or email">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="resetNewPassword" required placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="resetConfirmPassword" required placeholder="Confirm new password">
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%; justify-content: center; margin-top: 6px;">
+                    ✅ Save New Password
+                </button>
+            </form>
+            <div id="resetMsg" class="auth-feedback"></div>
+        </div>
+    </div>
+
+    <!-- 3. Main System Shell (Sidebar Menu Icons + Bottom Logout) -->
+    <div id="app-shell">
+        <div class="sidebar">
+            <div>
+                <div class="sidebar-header">
+                    <button type="button" class="sidebar-back-btn" onclick="goToLoginPage()" title="Back to Login Page">←</button>
+                    <span>🎓 Education Pro</span>
+                </div>
+                <ul class="nav-menu">
+                    <li onclick="switchTab('landing')" id="btn-landing" class="active">
+                        <span class="c-icon ic-home">🏠</span> 1. Home / Landing
+                    </li>
+                    <li onclick="switchTab('dashboard')" id="btn-dashboard">
+                        <span class="c-icon ic-dash">📊</span> 2. Admin Dashboard
+                    </li>
+                    <li onclick="switchTab('students')" id="btn-students">
+                        <span class="c-icon ic-stud">👥</span> 3. Student Lists (6–10)
+                    </li>
+                    <li onclick="switchTab('attendance')" id="btn-attendance">
+                        <span class="c-icon ic-att">📋</span> 4. Attendance Module
+                    </li>
+                    <li onclick="switchTab('overview')" id="btn-overview">
+                        <span class="c-icon ic-inst">🏫</span> 5. Institution & Student Overview
+                    </li>
+                    <li onclick="switchTab('teachers')" id="btn-teachers">
+                        <span class="c-icon ic-tch">👨‍🏫</span> 6. Teachers (<span id="sidebarTeacherCount">30</span>)
+                    </li>
+                    <li onclick="switchTab('staff')" id="btn-staff">
+                        <span class="c-icon ic-stf">👔</span> 7. Staff (<span id="sidebarStaffCount">65</span>)
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <button type="button" class="logout-btn" onclick="logoutToWelcomeAnimation()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <header>
+                <span>Project Creator: <span class="creator-name-colorful">we</span></span>
+            </header>
+
+            <!-- STEP 1: Landing Page -->
+            <section id="tab-landing" class="active">
+                <div class="hero">
+                    <h1>Smart Student Management System</h1>
+                    <p>Manage institutional records, unique student lists (Class 6: 70 Students, Classes 7–10: 50 Students each), and 30-day class attendance.</p>
+                    <button type="button" onclick="switchTab('students')">
+                        <span class="c-icon" style="background: rgba(15,23,42,0.12); color: #0f172a;">📁</span> View Student Lists
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 2: Live Automatic Admin Dashboard for Education Pro -->
+            <section id="tab-dashboard">
+                <h2>
+                    <span class="c-icon ic-dash">📊</span> Education Pro — Admin Dashboard
+                    <span class="live-badge">● LIVE AUTO-COUNT (<span id="dashboardActiveDayBadge">Day 1</span>)</span>
+                </h2>
+
+                <div class="card-grid">
+                    <div class="card" id="cardStudentsBox">
+                        <p>Total Enrolled Students</p>
+                        <h3>
+                            <span id="dashboardTotalStudents">270</span>
+                            <span id="studentTradeBadge" class="trade-pill trade-flat">● LIVE</span>
+                        </h3>
+                        <small id="dashboardClassCountSub" style="color: #4ade80; font-weight: 600;">Live across Classes 6–10</small>
+                    </div>
+                    <div class="card clickable-stat-card" onclick="openStaffDetailsModal()" title="Click to view all 65 staff names">
+                        <p>Total Staff & Teachers</p>
+                        <h3>
+                            <span id="dashboardTotalStaff">95</span>
+                            <span id="staffTradeBadge" class="trade-pill trade-flat">● LIVE</span>
+                        </h3>
+                        <small id="dashboardStaffBreakdownSub" style="color: #38bdf8; font-weight: 600;">👔 65 Staff (Click for staff names)</small>
+                    </div>
+                    <div class="card" id="cardAttendanceBox">
+                        <p>Daily Live Attendance</p>
+                        <h3>
+                            <span id="dashboardDailyAttendanceRate">100.0%</span>
+                            <span id="attTradeBadge" class="trade-pill trade-up">▲ +0.0%</span>
+                        </h3>
+                        <small id="dashboardDailyAttendanceSub" style="color: #fbbf24; font-weight: 600;">270 Present / 0 Absent (Day 1)</small>
+                    </div>
+                    <div class="card clickable-stat-card" id="cardFeeCollectionBox" onclick="openLiveCollectionModal()" title="Click to view live 30-day fee collection & up/down counter">
+                        <p>Monthly Fee Collection</p>
+                        <h3>
+                            <span id="dashboardFeeCollection">$450,090</span>
+                            <span id="feeTradeBadge" class="trade-pill trade-up">▲ LIVE</span>
+                        </h3>
+                        <small id="dashboardFeeSub" style="color: #f472b6; font-weight: 600;">Click for Live 30-Day Collection & Up/Down</small>
+                    </div>
+                </div>
+
+                <!-- Trading-style Live Up / Down Strip -->
+                <div class="trading-live-strip" id="tradingLiveTickerStrip">
+                    <span style="color:#38bdf8;">📈 LIVE FEED:</span>
+                    <span id="tickerFeeText">FEE COLLECTION: $450,090 ▲ +$0</span>
+                    <span>|</span>
+                    <span id="tickerAttText">30D AUTO-COUNT: Loading...</span>
+                    <span>|</span>
+                    <span id="tickerPulseText">TICK #1 • AUTO-SYNC ACTIVE</span>
+                </div>
+
+                <div class="card" style="margin-top: 18px;">
+                    <div class="dash-sub-title">⚡ Quick Management Actions</div>
+                    <div class="quick-actions-bar">
+                        <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #2563eb, #06b6d4);" onclick="openAddModal()">
+                            ➕ Add New Student
+                        </button>
+                        <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #0284c7, #1d4ed8);" onclick="openAddStaffModal()">
+                            👔 Add Teacher / Staff
+                        </button>
+                        <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #16a34a, #059669);" onclick="switchTab('attendance')">
+                            📋 Take / Edit Attendance
+                        </button>
+                        <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #7c3aed, #4f46e5);" onclick="openRecordsModal()">
+                            📁 View Stored Attendance
+                        </button>
+                        <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #be185d, #db2777);" onclick="openLiveCollectionModal()">
+                            💰 Live Collection (30D Up/Down)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 18px;">
+                    <div class="dash-sub-title">📅 Automatic 30-Day Daily Attendance & Collection Count (Click any Day to inspect)</div>
+                    <div id="thirtyDaysAutoGrid" class="days-30-grid"></div>
+                </div>
+
+                <div class="dash-section-grid">
+                    <div class="card">
+                        <div class="dash-sub-title">🏫 Class-wise Student & Live Daily Attendance</div>
+                        <div id="classBreakdownList"></div>
+                    </div>
+
+                    <div class="card chart-canvas-wrap">
+                        <div class="dash-sub-title" style="width: 100%;">📈 Class-wise Enrollment Chart (Live)</div>
+                        <canvas id="classEnrollmentChart" width="360" height="210" style="max-width: 100%;"></canvas>
+                    </div>
+                </div>
+
+                <div class="dash-section-grid">
+                    <div class="card chart-canvas-wrap">
+                        <div class="dash-sub-title" style="width: 100%;">🥧 Daily Present vs. Absent Ratio (<span id="ratioDayLabel">Day 1</span>)</div>
+                        <canvas id="attendanceRatioChart" width="280" height="190" style="max-width: 100%;"></canvas>
+                        <div id="ratioSummaryText" style="margin-top: 8px; font-size: 13px; color: #cbd5e1; font-weight: 600;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="dash-sub-title">🕒 Recent System Activities</div>
+                        <ul id="recentActivityList" class="activity-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: Student List -->
+            <section id="tab-students">
+                <h2><span class="c-icon ic-stud">👥</span> Student Directory (Class 6 to 10)</h2>
+
+                <div class="filter-container">
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <div>
+                            <label><span class="c-icon ic-cls">📖</span><strong>Class:</strong></label>
+                            <select id="studentClassFilter" onchange="filterStudents()" style="padding: 9px 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;">
+                                <option value="all">📚 All Classes</option>
+                                <option value="Class 6">📘 Class 6</option>
+                                <option value="Class 7">📗 Class 7</option>
+                                <option value="Class 8">📙 Class 8</option>
+                                <option value="Class 9">📕 Class 9</option>
+                                <option value="Class 10">📓 Class 10</option>
+                            </select>
+                        </div>
+                        <button type="button" class="add-btn" onclick="openAddModal()">
+                            <span class="c-icon ic-add">➕</span> Add New Student
+                        </button>
+                    </div>
+                    <div style="flex: 1; min-width: 220px;">
+                        <input type="text" id="searchInput" onkeyup="filterStudents()" placeholder="🔍 Search by Name or ID..." style="width: 100%; padding: 10px 14px; border: 1px solid #334155; border-radius: 6px; font-size: 14px; outline: none; background: #1e293b; color: #f8fafc;">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th>Name & ID</th>
+                                <th>Class</th>
+                                <th>Mobile Number</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- STEP 4: Attendance Module -->
+            <section id="tab-attendance">
+                <h2><span class="c-icon ic-att">📋</span> Attendance Module (30-Day Class Tracking)</h2>
+                <div class="card" style="margin-bottom: 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                    <div>
+                        <label><span class="c-icon ic-cal">📅</span><strong>Date:</strong></label>
+                        <input type="date" id="attendance-date" style="padding: 6px 8px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;">
+                    </div>
+                    <div>
+                        <label><span class="c-icon ic-day">⏳</span><strong>Day (1-30):</strong></label>
+                        <select id="attendance-day-select" onchange="onDayOrClassChange()" style="padding: 6px 8px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;"></select>
+                    </div>
+                    <div>
+                        <label><span class="c-icon ic-cls">🏫</span><strong>Class:</strong></label>
+                        <select id="attendanceClassSelect" onchange="onDayOrClassChange()" style="padding: 6px 8px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;">
+                            <option value="Class 6">📘 Class 6</option>
+                            <option value="Class 7">📗 Class 7</option>
+                            <option value="Class 8">📙 Class 8</option>
+                            <option value="Class 9">📕 Class 9</option>
+                            <option value="Class 10" selected>📓 Class 10</option>
+                        </select>
+                    </div>
+                    <div id="liveDayAttendancePill" style="margin-left: auto; font-size: 13px; font-weight: 700; color: #e0e7ff; background: rgba(99, 102, 241, 0.25); border: 1px solid rgba(129, 140, 248, 0.45); padding: 8px 12px; border-radius: 8px;">
+                        Live Day Count: Loading...
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th>Student Name</th>
+                                <th>ID</th>
+                                <th>Status (Present / Absent)</th>
+                                <th>Total Present (30 Days)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button type="button" class="action-btn" onclick="submitAttendance()">
+                        <span class="c-icon ic-dl">📥</span> Submit & Download File
+                    </button>
+                    <button type="button" class="secondary-btn" onclick="openRecordsModal()">
+                        <span class="c-icon ic-rec">📁</span> View Stored Records
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 5: Live Institution & Student Overview -->
+            <section id="tab-overview">
+                <h2 style="color: #818cf8;">
+                    <span class="c-icon ic-inst" style="background: rgba(129,140,248,0.2); color: #818cf8;">🏫</span> Institution & Student Overview
+                    <span class="live-badge">● LIVE AUTO-COUNT (<span id="overviewActiveDayBadge">Day 1</span>)</span>
+                </h2>
+                <div class="card-grid">
+                    <div class="card clickable-stat-card" onclick="openStudentsOnlyModal()" title="Click to view all students">
+                        <p>Total Registered Students</p>
+                        <h3 id="totalStudentsCount">270</h3>
+                        <small id="overviewStudentDetail" style="color: #4ade80; font-weight: 600;">Click to view all students</small>
+                    </div>
+                    <div class="card">
+                        <p>Active Classrooms</p>
+                        <h3 id="overviewActiveClasses">5 Classes (6 to 10)</h3>
+                        <small id="overviewClassAvgSize" style="color: #fbbf24; font-weight: 600;">Avg 54.0 students / class</small>
+                    </div>
+                    <div class="card">
+                        <p>Daily Live Attendance Rate</p>
+                        <h3 id="overviewAttendanceRate">100.0%</h3>
+                        <small id="overviewAttendanceCounts" style="color: #38bdf8; font-weight: 600;">270 Present • 0 Absent</small>
+                    </div>
+                    <div class="card clickable-stat-card" onclick="openStaffDetailsModal()" title="Click to view all 65 staff names">
+                        <p>Total Staff & Teachers</p>
+                        <h3 id="overviewTotalStaff">95</h3>
+                        <small id="overviewStaffDetail" style="color: #f472b6; font-weight: 600;">👔 65 Staff (Click for staff names)</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 6: Dedicated Teachers Details + Everyday Attendance with Live Auto-Count -->
+            <section id="tab-teachers">
+                <h2>
+                    <span class="c-icon ic-tch">👨‍🏫</span> Teachers List & Everyday Attendance (<span id="teachersSectionCount">30</span> Teachers)
+                    <span class="live-badge">● LIVE AUTO-COUNT (<span id="teacherLiveDayBadge">Day 1</span>)</span>
+                </h2>
+
+                <div class="card-grid" style="margin-bottom: 18px;">
+                    <div class="card">
+                        <p>Total Teachers</p>
+                        <h3 id="teacherTotalCountCard">30</h3>
+                        <small style="color: #a5b4fc; font-weight: 600;">Active Faculty Members</small>
+                    </div>
+                    <div class="card">
+                        <p>Present Today (Live)</p>
+                        <h3 id="teacherPresentCountCard" style="color: #4ade80;">30</h3>
+                        <small id="teacherAttendanceRateCard" style="color: #4ade80; font-weight: 600;">100.0% Attendance</small>
+                    </div>
+                    <div class="card">
+                        <p>Absent Today (Live)</p>
+                        <h3 id="teacherAbsentCountCard" style="color: #f87171;">0</h3>
+                        <small style="color: #fbbf24; font-weight: 600;">Auto-updated on every click</small>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                    <div>
+                        <label><span class="c-icon ic-cal">📅</span><strong>Date:</strong></label>
+                        <input type="date" id="teacher-attendance-date" style="padding: 6px 8px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;">
+                    </div>
+                    <div>
+                        <label><span class="c-icon ic-day">⏳</span><strong>Day (1-30):</strong></label>
+                        <select id="teacher-attendance-day-select" onchange="onTeacherDayChange()" style="padding: 6px 8px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;"></select>
+                    </div>
+                    <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #16a34a, #059669);" onclick="markAllTeachersPresent()">
+                        ✅ Mark All Present Today
+                    </button>
+                    <button type="button" class="quick-btn" style="background: linear-gradient(135deg, #2563eb, #4f46e5);" onclick="submitTeacherAttendance()">
+                        📥 Save Teacher Attendance (CSV)
+                    </button>
+                </div>
+
+                <div class="table-container" style="margin-bottom: 22px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Teacher Name & ID</th>
+                                <th>Subject / Dept</th>
+                                <th>Everyday Attendance (Present / Absent)</th>
+                                <th>Total Present (30 Days)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-attendance-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="dash-sub-title">📋 All Teachers Details (<span id="teachersInfoCount">30</span> Teachers)</div>
+                <div id="teachersDirectoryGrid" class="card-grid"></div>
+            </section>
+
+            <!-- STEP 7: Dedicated Staff Details Section -->
+            <section id="tab-staff">
+                <h2>
+                    <span class="c-icon ic-stf">👔</span> Staff Directory (<span id="staffSectionCount">65</span> Staff)
+                </h2>
+                <div class="card" style="margin-bottom: 16px;">
+                    <p style="font-size: 14px; color: #cbd5e1;">
+                        Complete list of all <strong><span id="staffInfoCount">65</span> Staff</strong> members with individual IDs and roles/departments.
+                    </p>
+                </div>
+                <div id="staffDirectoryGrid" class="card-grid"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Live Collection (30-Day Auto Count + Trading Up/Down) Modal -->
+    <div id="liveCollectionModal" class="modal">
+        <div class="modal-content" style="width: 720px;">
+            <button type="button" class="close-btn" onclick="closeLiveCollectionModal()">&times;</button>
+            <h2>
+                <span class="c-icon ic-rec">💰</span> Live Fee Collection & 30-Day Auto-Count
+                <span id="modalCollectionDirectionBadge" class="trade-pill trade-up">▲ LIVE UP/DOWN</span>
+            </h2>
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 14px;">
+                Live trading-style counter updates automatically and tracks 30-day collections across all enrolled students.
+            </p>
+
+            <div class="card-grid" style="margin-bottom: 16px;">
+                <div class="card">
+                    <p>Live Monthly Collection</p>
+                    <h3 id="modalLiveFeeAmount">$450,090</h3>
+                    <small id="modalLiveFeeDelta" style="font-weight:700; color:#4ade80;">▲ +$0 from base</small>
+                </div>
+                <div class="card">
+                    <p>30-Day Cumulative Count</p>
+                    <h3 id="modal30DayCumulativeFee">$13,502,700</h3>
+                    <small id="modal30DayTotalAttCount" style="font-weight:700; color:#38bdf8;">8,100 Present Slots (30 Days)</small>
+                </div>
+                <div class="card">
+                    <p>Active Day Collection</p>
+                    <h3 id="modalActiveDayFee">$450,090</h3>
+                    <small id="modalActiveDayLabel" style="font-weight:700; color:#f472b6;">Day 1 • 100.0% Rate</small>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <button type="button" class="quick-btn" style="background:#16a34a;" onclick="nudgeLiveCollection(250)">▲ Simulate +$250 UP</button>
+                <button type="button" class="quick-btn" style="background:#dc2626;" onclick="nudgeLiveCollection(-180)">▼ Simulate -$180 DOWN</button>
+                <button type="button" class="quick-btn" style="background:#4f46e5;" onclick="resetLiveCollectionDelta()">↺ Reset to Base</button>
+            </div>
+
+            <div class="dash-sub-title">📊 30-Day Automatic Daily Collection & Attendance Breakdown</div>
+            <div id="modal30DayCollectionList" style="max-height: 290px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- All Students Only Modal -->
+    <div id="allStudentsOnlyModal" class="modal">
+        <div class="modal-content" style="width: 560px;">
+            <button type="button" class="close-btn" onclick="closeStudentsOnlyModal()">&times;</button>
+            <h2><span class="c-icon ic-stud">🎓</span> All Registered Students (<span id="modalStudentTotalCount">0</span>)</h2>
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">
+                Showing all students (student names & IDs only).
+            </p>
+            <div id="allStudentsOnlyList" style="max-height: 380px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Staff Names Only Modal (65 Staff) -->
+    <div id="staffDetailsModal" class="modal">
+        <div class="modal-content" style="width: 580px;">
+            <button type="button" class="close-btn" onclick="closeStaffDetailsModal()">&times;</button>
+            <h2><span class="c-icon ic-inst">👔</span> Staff Directory (<span id="modalStaffTotalCount">0</span> Staff)</h2>
+            <p id="modalStaffSummary" style="font-size: 13px; color: #fbbf24; font-weight: 600; margin-bottom: 12px;"></p>
+            <div id="staffDetailsList" style="max-height: 410px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Student Details Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+            <h2><span class="c-icon ic-stud">👤</span> Student Detailed Profile</h2>
+            <div id="modal-body" style="margin-top: 12px; line-height: 1.8;"></div>
+        </div>
+    </div>
+
+    <!-- Add Teacher / Staff Modal -->
+    <div id="addStaffModal" class="modal">
+        <div class="modal-content" style="width: 440px;">
+            <button type="button" class="close-btn" onclick="closeAddStaffModal()">&times;</button>
+            <h2><span class="c-icon ic-inst">👔</span> Add Teacher / Staff</h2>
+            <form id="addStaffForm" onsubmit="addNewStaffMember(event)" style="margin-top: 12px;">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="staffName" required placeholder="e.g. Nusrat Jahan">
+                </div>
+                <div class="form-group">
+                    <label>Role Category:</label>
+                    <select id="staffRoleType" required>
+                        <option value="Staff">👔 Staff</option>
+                        <option value="Teacher">👨‍🏫 Teacher</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Department / Designation:</label>
+                    <input type="text" id="staffDept" required placeholder="e.g. Accounts Officer">
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%; justify-content: center; margin-top: 8px;">
+                    Save & Update Live Count
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stored Attendance Records Modal -->
+    <div id="recordsModal" class="modal">
+        <div class="modal-content" style="width: 650px;">
+            <button type="button" class="close-btn" onclick="closeRecordsModal()">&times;</button>
+            <h2><span class="c-icon ic-rec">📁</span> Stored Attendance Records</h2>
+            <div style="margin: 12px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <label><strong>Filter Class:</strong></label>
+                <select id="recordClassFilter" onchange="renderRecordsList()" style="padding: 6px 10px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;">
+                    <option value="all">All Classes</option>
+                    <option value="Class 6">Class 6</option>
+                    <option value="Class 7">Class 7</option>
+                    <option value="Class 8">Class 8</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                </select>
+            </div>
+            <div id="records-body" style="margin-top: 12px;"></div>
+        </div>
+    </div>
+
+    <!-- Add New Student Modal -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeAddModal()">&times;</button>
+            <h2><span class="c-icon ic-add" style="background: rgba(56,189,248,0.18); color: #38bdf8;">➕</span> Add New Student</h2>
+            <form id="addStudentForm" onsubmit="addNewStudent(event)" style="margin-top: 12px;">
+                <div class="form-group">
+                    <label>Student Full Name:</label>
+                    <input type="text" id="newName" required placeholder="e.g. Tanvir Ahmed">
+                </div>
+                <div class="form-group">
+                    <label>Select Class:</label>
+                    <select id="newClass" required>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number:</label>
+                    <input type="text" id="newPhone" required placeholder="+880 17XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Address:</label>
+                    <input type="text" id="newAddress" required placeholder="e.g. Dhaka, Bangladesh">
+                </div>
+                <div class="form-group">
+                    <label>GPA:</label>
+                    <input type="number" step="0.01" min="1.00" max="5.00" id="newGpa" required placeholder="e.g. 4.75">
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%; justify-content: center; margin-top: 8px;">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
